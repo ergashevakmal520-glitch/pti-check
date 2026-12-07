@@ -1,0 +1,34 @@
+{% extends "inspections/base.html" %}
+{% block title %}My account{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Hello, {{ user.first_name|default:user.username }} 👋</h1>
+  <p class="sub">Here are your PTI inspections.</p>
+  <a class="btn" href="{% url 'submit' %}">+ Submit new PTI</a>
+  <div class="stats">
+    <div class="stat"><span class="muted">Total</span><b>{{ inspections|length }}</b></div>
+  </div>
+</div>
+<div class="card">
+  <h2>History</h2>
+  {% if inspections %}
+    <div class="list">
+    {% for ins in inspections %}
+      <a class="item" href="{% url 'detail' ins.pk %}">
+        <div>
+          <strong>🚛 {{ ins.trailer_number }}</strong>
+          <div class="muted">{{ ins.driver }}{% if ins.company %} · {{ ins.company }}{% endif %}</div>
+          <div class="muted" style="font-size:.85rem">{{ ins.created_at|date:"d M Y, H:i" }} · {{ ins.photos.all|length }} photos</div>
+        </div>
+        <span class="badge st-{{ ins.status }}">{{ ins.get_status_display }}</span>
+      </a>
+    {% endfor %}
+    </div>
+  {% else %}
+    <div class="center" style="padding:30px 0">
+      <div class="icon">📷</div>
+      <p class="muted">No inspections yet.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

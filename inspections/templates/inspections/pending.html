@@ -1,0 +1,11 @@
+{% extends "inspections/base.html" %}
+{% block title %}Waiting for approval{% endblock %}
+{% block content %}
+<div class="card card-narrow center">
+  <div class="icon">⏳</div>
+  <h1>Thanks, {{ new_user.first_name }}!</h1>
+  <p class="sub">Your account is waiting for approval. You will receive an SMS when it is activated.</p>
+  <p class="muted">Phone: {{ new_user.username }}</p>
+  <a class="btn" href="{% url 'login' %}" style="margin-top:12px">Go to log in</a>
+</div>
+{% endblock %}

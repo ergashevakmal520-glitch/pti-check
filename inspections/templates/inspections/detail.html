@@ -1,0 +1,22 @@
+{% extends "inspections/base.html" %}
+{% block title %}PTI {{ ins.trailer_number }}{% endblock %}
+{% block content %}
+<div class="card">
+  <a href="{% url 'dashboard' %}" class="muted">← Back to my account</a>
+  <h1 style="margin-top:10px">🚛 {{ ins.trailer_number }}</h1>
+  <p class="sub">{{ ins.driver }}{% if ins.company %} · {{ ins.company }}{% endif %} · {{ ins.created_at|date:"d M Y, H:i" }}</p>
+  <span class="badge st-{{ ins.status }}">{{ ins.get_status_display }}</span>
+  {% if ins.message %}<p style="margin-top:16px"><strong>Notes:</strong> {{ ins.message }}</p>{% endif %}
+</div>
+<div class="card">
+  <h2>Photos ({{ ins.photos.all|length }})</h2>
+  <div class="gallery">
+    {% for p in ins.photos.all %}
+      <figure>
+        <a href="{% url 'photo' p.pk %}" target="_blank"><img src="{% url 'photo' p.pk %}" alt="{{ p.side }}" loading="lazy"></a>
+        <figcaption>{{ p.side }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

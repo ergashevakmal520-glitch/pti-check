@@ -1,0 +1,21 @@
+{% extends "inspections/base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="card card-narrow">
+  <div class="center icon">🔐</div>
+  <h1 class="center">Welcome back</h1>
+  <p class="sub center">Log in with your phone number and password</p>
+  {% if form.errors %}
+    <div class="alert alert-error">Wrong phone or password. If you just signed up, please wait for admin approval.</div>
+  {% endif %}
+  <form method="post">{% csrf_token %}
+    <label for="id_username">Phone number</label>
+    <input type="tel" name="username" id="id_username" placeholder="+998901234567" required autofocus>
+    <label for="id_password">Password</label>
+    <input type="password" name="password" id="id_password" required>
+    <input type="hidden" name="next" value="{{ next }}">
+    <div style="margin-top:22px"><button class="btn btn-block" type="submit">Log in</button></div>
+  </form>
+  <p class="center muted" style="margin-top:18px">No account yet? <a href="{% url 'register' %}">Sign up</a></p>
+</div>
+{% endblock %}

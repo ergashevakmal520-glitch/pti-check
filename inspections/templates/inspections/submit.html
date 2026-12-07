@@ -1,0 +1,36 @@
+{% extends "inspections/base.html" %}
+{% block title %}New PTI{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>New PTI inspection</h1>
+  <p class="sub">Take at least 8 photos of the trailer. Phone photos are compressed automatically.</p>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    {% for e in form.non_field_errors %}<div class="alert alert-error">{{ e }}</div>{% endfor %}
+
+    <h2 class="section-title">1. Trailer details</h2>
+    {% for f in form %}
+      {% if not f.name|slice:":6" == "photo_" %}
+        <label for="{{ f.id_for_label }}">{{ f.label }}</label>
+        {{ f }}
+        {% for e in f.errors %}<div class="alert alert-error">{{ e }}</div>{% endfor %}
+      {% endif %}
+    {% endfor %}
+
+    <h2 class="section-title">2. Trailer photos</h2>
+    <p class="help">Tap a box to open the camera on your phone.</p>
+    <div class="grid2">
+    {% for f in form %}
+      {% if f.name|slice:":6" == "photo_" %}
+        <div>
+          <label for="{{ f.id_for_label }}">{{ f.label }}</label>
+          {{ f }}
+          {% for e in f.errors %}<div class="alert alert-error">{{ e }}</div>{% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+    </div>
+
+    <div style="margin-top:26px"><button class="btn btn-block" type="submit">✅ Submit PTI</button></div>
+  </form>
+</div>
+{% endblock %}

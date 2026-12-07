@@ -1,0 +1,14 @@
+{% extends "inspections/base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<div class="card card-narrow">
+  <div class="center icon">📝</div>
+  <h1 class="center">Create account</h1>
+  <p class="sub center">After you sign up, the admin will approve your account and you will get an SMS.</p>
+  <form method="post">{% csrf_token %}
+    {% include "inspections/_form_fields.html" %}
+    <div style="margin-top:22px"><button class="btn btn-block" type="submit">Sign up</button></div>
+  </form>
+  <p class="center muted" style="margin-top:18px">Already registered? <a href="{% url 'login' %}">Log in</a></p>
+</div>
+{% endblock %}

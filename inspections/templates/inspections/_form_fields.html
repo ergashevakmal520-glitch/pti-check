@@ -1,0 +1,7 @@
+{% for e in form.non_field_errors %}<div class="alert alert-error">{{ e }}</div>{% endfor %}
+{% for f in form %}
+  <label for="{{ f.id_for_label }}">{{ f.label }}</label>
+  {{ f }}
+  {% if f.help_text %}<div class="help">{{ f.help_text }}</div>{% endif %}
+  {% for e in f.errors %}<div class="alert alert-error">{{ e }}</div>{% endfor %}
+{% endfor %}
