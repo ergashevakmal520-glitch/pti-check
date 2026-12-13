@@ -1,4 +1,5 @@
-from django.contrib import admin
+from django.urls import reverse
+from django.utils.html import format_htmlfrom django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.models import User
 
@@ -33,9 +34,19 @@ class CustomUserAdmin(UserAdmin):
 class PhotoInline(admin.TabularInline):
     model = InspectionPhoto
     extra = 0
-    fields = ("side", "image", "uploaded_at")
-    readonly_fields = ("uploaded_at",)
+    fields = ("side", "image", "preview", "uploaded_at")
+    readonly_fields = ("uploaded_at", "preview")
 
+    def preview(self, obj):
+        if not obj.pk or not obj.image:
+            return "-"
+        url = reverse("photo", args=[obj.pk])
+        return format_html(
+            '<a href="{}" target="_blank"><img src="{}" style="height:120px;border-radius:8px"></a>',
+            url, url,
+        )
+
+    preview.short_description = "Rasm"
 
 @admin.register(Inspection)
 class InspectionAdmin(admin.ModelAdmin):
