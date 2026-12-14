@@ -18,7 +18,7 @@
         <div>
           <strong>🚛 {{ ins.trailer_number }}</strong>
           <div class="muted">{{ ins.driver }}{% if ins.company %} · {{ ins.company }}{% endif %}</div>
-          <div class="muted" style="font-size:.85rem">{{ ins.created_at|date:"d M Y, H:i" }} · {{ ins.photos.all|length }} photos</div>
+          <div class="muted" style="font-size:.85rem"><time class="local-time" datetime="{{ ins.created_at|date:'c' }}">{{ ins.created_at|date:"d M Y, H:i" }}</time></div>
         </div>
         <span class="badge st-{{ ins.status }}">{{ ins.get_status_display }}</span>
       </a>

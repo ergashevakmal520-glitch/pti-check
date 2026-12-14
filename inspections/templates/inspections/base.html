@@ -173,5 +173,15 @@
     });
   });
 </script>
+<script>
+  document.querySelectorAll('time.local-time').forEach(function (el) {
+    var d = new Date(el.getAttribute('datetime'));
+    if (isNaN(d)) return;
+    el.textContent = new Intl.DateTimeFormat(undefined, {
+      month: 'short', day: '2-digit', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', timeZoneName: 'short'
+    }).format(d);
+  });
+</script>
 </body>
 </html>

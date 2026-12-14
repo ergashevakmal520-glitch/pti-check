@@ -4,7 +4,7 @@
 <div class="card">
   <a href="{% url 'dashboard' %}" class="muted">← Back to my account</a>
   <h1 style="margin-top:10px">🚛 {{ ins.trailer_number }}</h1>
-  <p class="sub">{{ ins.driver }}{% if ins.company %} · {{ ins.company }}{% endif %} · {{ ins.created_at|date:"d M Y, H:i" }}</p>
+  <p class="sub">{{ ins.driver }}{% if ins.company %} · {{ ins.company }}{% endif %} · <time class="local-time" datetime="{{ ins.created_at|date:'c' }}">{{ ins.created_at|date:"d M Y, H:i" }}</time></p>
   <span class="badge st-{{ ins.status }}">{{ ins.get_status_display }}</span>
   {% if ins.message %}<p style="margin-top:16px"><strong>Notes:</strong> {{ ins.message }}</p>{% endif %}
 </div>
