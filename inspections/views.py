@@ -51,7 +51,10 @@ def submit(request):
             photo = InspectionPhoto(inspection=ins, side=side)
             photo.image.save(f"{ins.pk}_{side}.jpg", shrink_image(f), save=False)
             photo.save()
-        messages.success(request, "Your PTI was submitted successfully.")
+        messages.success(
+    request,
+    f"Success! Your inspection and {len(form.photos())} photos were uploaded successfully.",
+)
         return redirect("detail", pk=ins.pk)
     return render(request, "inspections/submit.html", {"form": form})
 
