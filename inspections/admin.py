@@ -1,7 +1,8 @@
-from django.urls import reverse
-from django.utils.html import format_htmlfrom django.contrib import admin
+from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.models import User
+from django.urls import reverse
+from django.utils.html import format_html
 
 from .models import Inspection, InspectionPhoto
 from .sms import send_sms
