@@ -112,7 +112,7 @@ ACCOUNT_SESSION_REMEMBER = True
 # Google bilan kirganda avtomatik ro'yxatdan o'tkazmaymiz, telefon so'raymiz
 SOCIALACCOUNT_AUTO_SIGNUP = False
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
-SOCIALACCOUNT_ADAPTER = "inspections.adapters.SocialAccountAdapter"
+SOCIALACCOUNT_ADAPTER = "config.adapters.SocialAccountAdapter"
 SOCIALACCOUNT_FORMS = {"signup": "inspections.forms.PhoneSocialSignupForm"}
 
 # Parolsiz eslab qolish: sessiya 30 kun saqlanadi

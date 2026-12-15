@@ -1,6 +1,6 @@
 from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
 
-from .models import Profile
+from inspections.models import Profile
 
 
 class SocialAccountAdapter(DefaultSocialAccountAdapter):
