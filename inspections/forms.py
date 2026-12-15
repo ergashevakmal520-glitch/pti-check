@@ -1,6 +1,7 @@
 import re
 import uuid
 from io import BytesIO
+from allauth.socialaccount.forms import SignupForm as SocialSignupForm
 
 from django import forms
 from django.contrib.auth.models import User
@@ -82,3 +83,15 @@ def shrink_image(uploaded):
     buf = BytesIO()
     img.save(buf, "JPEG", quality=85, optimize=True)
     return ContentFile(buf.getvalue(), name=f"{uuid.uuid4().hex}.jpg")
+class PhoneSocialSignupForm(SocialSignupForm):
+    phone = forms.CharField(
+        max_length=20,
+        label="Telefon raqami",
+        help_text="SMS orqali tasdiqlash xabari shu raqamga yuboriladi. Masalan: +998901234567",
+    )
+
+    def clean_phone(self):
+        phone = re.sub(r"[\s\-()+]", "", self.cleaned_data["phone"])
+        if not re.fullmatch(r"998\d{9}", phone):
+            raise ValidationError("Telefon formati noto'g'ri. Masalan: +998901234567")
+        return phone

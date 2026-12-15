@@ -57,3 +57,12 @@ class InspectionPhoto(models.Model):
 
     def __str__(self):
         return f"{self.inspection_id} - {self.side}"
+
+class Profile(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="profile"
+    )
+    phone = models.CharField("Telefon", max_length=20, blank=True)
+
+    def __str__(self):
+        return f"{self.user} - {self.phone}"
