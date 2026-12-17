@@ -1,0 +1,14 @@
+{% extends "inspections/base.html" %}
+{% load i18n %}
+{% block title %}Google orqali kirish{% endblock %}
+{% block content %}
+<div class="card card-narrow center">
+  <div class="icon">🔐</div>
+  <h1>Continue with Google</h1>
+  <p class="sub">You are about to sign in using your Google account.</p>
+  <form method="post" action="{% url 'socialaccount_login_error' %}">
+    {% csrf_token %}
+    <button class="btn btn-block" type="submit">Continue</button>
+  </form>
+</div>
+{% endblock %}
